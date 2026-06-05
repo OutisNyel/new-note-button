@@ -1,4 +1,5 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
+import { t } from './i18n';
 import type NewNoteButtonPlugin from './main';
 
 export interface NewNoteButtonSettings {
@@ -23,13 +24,11 @@ export class NewNoteButtonSettingTab extends PluginSettingTab {
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName('Target folder')
-			.setDesc(
-				'Vault-relative folder path. Leave empty to create notes in the vault root.',
-			)
+			.setName(t('targetFolderName'))
+			.setDesc(t('targetFolderDesc'))
 			.addText((text) =>
 				text
-					.setPlaceholder('Daily notes')
+					.setPlaceholder(t('targetFolderPlaceholder'))
 					.setValue(this.plugin.settings.targetFolder)
 					.onChange(async (value) => {
 						this.plugin.settings.targetFolder = value;
