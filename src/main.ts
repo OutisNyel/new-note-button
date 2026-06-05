@@ -1,10 +1,10 @@
-import { Plugin } from 'obsidian';
-import { createRibbonNote } from './noteCreator';
+import { Plugin } from "obsidian";
+import { createRibbonNote } from "./noteCreator";
 import {
 	DEFAULT_SETTINGS,
 	NewNoteButtonSettingTab,
 	NewNoteButtonSettings,
-} from './settings';
+} from "./settings";
 
 export default class NewNoteButtonPlugin extends Plugin {
 	settings!: NewNoteButtonSettings;
@@ -12,16 +12,8 @@ export default class NewNoteButtonPlugin extends Plugin {
 	async onload() {
 		await this.loadSettings();
 
-		this.addRibbonIcon('file-plus', 'Create ribbon note', () => {
+		this.addRibbonIcon("file-plus", "Create a note", () => {
 			void createRibbonNote(this.app, this.settings);
-		});
-
-		this.addCommand({
-			id: 'create-ribbon-note',
-			name: 'Create ribbon note',
-			callback: () => {
-				void createRibbonNote(this.app, this.settings);
-			},
 		});
 
 		this.addSettingTab(new NewNoteButtonSettingTab(this.app, this));
